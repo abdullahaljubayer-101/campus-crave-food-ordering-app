@@ -42,7 +42,11 @@ mysql -u <user> -p <database> < sql/schema.sql
 
 ### 2. Add environment variables
 
-Create a `.env` file:
+Copy the example file and fill in your own values:
+
+```bash
+cp .env.example .env
+```
 
 ```env
 SERVER_PORT=8000
@@ -50,7 +54,12 @@ MYSQL_HOST=localhost
 MYSQL_USER=root
 MYSQL_PASSWORD=your_password
 MYSQL_DATABASE=campus_crave
+
+MAIL_USERNAME=you@gmail.com
+MAIL_PASSWORD=your_gmail_app_password
 ```
+
+> 💡 For Gmail, use an [App Password](https://support.google.com/accounts/answer/185833), not your normal password. `.env` is git-ignored.
 
 ### 3. Run it
 

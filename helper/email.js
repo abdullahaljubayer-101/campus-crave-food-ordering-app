@@ -4,13 +4,13 @@ export async function sendEmail(email, subject, content) {
   var transporter = nodemailer.createTransport({
     service: "gmail",
     auth: {
-      user: "removed",
-      pass: "removed",
+      user: process.env.MAIL_USERNAME,
+      pass: process.env.MAIL_PASSWORD,
     },
   });
 
   var mailOptions = {
-    from: "imjubayer08@gmail.com",
+    from: process.env.MAIL_USERNAME,
     to: email,
     subject: `CampusCrave | ${subject}`,
     // text: "That was easy!",
