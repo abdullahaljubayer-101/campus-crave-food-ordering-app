@@ -1,11 +1,11 @@
-# 🍔 Campus Crave Server
+# 🍔 Campus Crave API
 
 ![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white)
 ![Express](https://img.shields.io/badge/Express-000000?style=flat-square&logo=express&logoColor=white)
 ![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white)
 ![Status](https://img.shields.io/badge/Status-In%20Progress-yellow?style=flat-square)
 
-The **REST API** behind [Campus Crave](https://github.com/abdullahaljubayer-101/campus-crave), a canteen management and food ordering platform for **United International University (UIU)**. It handles authentication, customers, vendors, products, carts and orders on top of a MySQL database. ⚙️
+The **REST API** behind [Campus Crave](https://github.com/abdullahaljubayer-101/campus-crave-food-ordering-app), a canteen management and food ordering platform for **United International University (UIU)**. It handles authentication, customers, vendors, products, carts and orders on top of a MySQL database. ⚙️
 
 ---
 
@@ -27,8 +27,8 @@ The **REST API** behind [Campus Crave](https://github.com/abdullahaljubayer-101/
 ## 🚀 Getting started
 
 ```bash
-git clone https://github.com/abdullahaljubayer-101/campus-crave-server.git
-cd campus-crave-server
+git clone https://github.com/abdullahaljubayer-101/campus-crave-api.git
+cd campus-crave-api
 npm install
 ```
 
@@ -89,12 +89,18 @@ Defined in `sql/schema.sql`:
 ## 📁 Project structure
 
 ```text
-campus-crave-server/
+campus-crave-api/
 ├── app.js            # Express app and all routes
 ├── database/         # Queries for auth, customers, vendors, products
 ├── helper/           # Email sender and helper functions
 └── sql/              # Schema and sample queries
 ```
+
+---
+
+## 🔗 Related repo
+
+- 📱 Frontend: [campus-crave-food-ordering-app](https://github.com/abdullahaljubayer-101/campus-crave-food-ordering-app)
 
 ---
 
