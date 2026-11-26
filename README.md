@@ -8,7 +8,7 @@
 
 **Campus Crave** is a canteen management and food ordering platform for **United International University (UIU)**. Students can browse food from campus vendors and order it, vendors can manage their menu and orders, and an admin keeps the whole marketplace in check. 🎓🍱
 
-This repo is the **frontend**. The REST API lives here 👉 [campus-crave-server](https://github.com/abdullahaljubayer-101/campus-crave-server)
+This repo is the **frontend**. The REST API lives here 👉 [campus-crave-api](https://github.com/abdullahaljubayer-101/campus-crave-api)
 
 ---
 
@@ -46,13 +46,13 @@ This repo is the **frontend**. The REST API lives here 👉 [campus-crave-server
 | Routing | React Router v6 |
 | Forms | React Hook Form, Zod |
 | Build | Vite |
-| Backend | [campus-crave-server](https://github.com/abdullahaljubayer-101/campus-crave-server) (Express + MySQL) |
+| Backend | [campus-crave-api](https://github.com/abdullahaljubayer-101/campus-crave-api) (Express + MySQL) |
 
 ## 🚀 Getting started
 
 ```bash
-git clone https://github.com/abdullahaljubayer-101/campus-crave.git
-cd campus-crave
+git clone https://github.com/abdullahaljubayer-101/campus-crave-food-ordering-app.git
+cd campus-crave-food-ordering-app
 npm install
 ```
 
@@ -68,7 +68,7 @@ Then start the dev server:
 npm run dev
 ```
 
-> Make sure [campus-crave-server](https://github.com/abdullahaljubayer-101/campus-crave-server) is running first.
+> Make sure [campus-crave-api](https://github.com/abdullahaljubayer-101/campus-crave-api) is running first.
 
 ## 📁 Project structure
 
@@ -92,6 +92,12 @@ Some pages are scaffolded but not built yet:
 - [ ] Vendor: dashboard stats, reviews, chat, notifications
 - [ ] Admin: reviews, notifications, loan management
 - [ ] Terms and conditions page
+
+---
+
+## 🔗 Related repo
+
+- ⚙️ Backend API: [campus-crave-api](https://github.com/abdullahaljubayer-101/campus-crave-api)
 
 ---
 
