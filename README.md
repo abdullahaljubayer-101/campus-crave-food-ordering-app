@@ -2,7 +2,7 @@
 
 Skip the canteen line. Students order food from the shops on campus, go to class, and collect it when it is ready. Built as a team project for the canteens at United International University.
 
-**🔗 Try it: https://campus-crave.vercel.app**
+**🔗 Try it: https://campus-crave-uiu.vercel.app**
 
 No sign-up needed. Press **Customer**, **Vendor** or **Admin** on the home page to look around. Every person, email and phone number in there is made up, and the demo goes back to normal every night.
 
