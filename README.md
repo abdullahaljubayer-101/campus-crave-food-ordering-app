@@ -1,104 +1,90 @@
-# 🍔 Campus Crave
+# 🍳 Campus Crave
 
-![React](https://img.shields.io/badge/React-18-61DAFB?style=flat-square&logo=react&logoColor=black)
-![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
-![React Router](https://img.shields.io/badge/React_Router-CA4245?style=flat-square&logo=reactrouter&logoColor=white)
-![Status](https://img.shields.io/badge/Status-In%20Progress-yellow?style=flat-square)
+Skip the canteen line. Students order food from the shops on campus, go to class, and collect it when it is ready. Built as a team project for the canteens at United International University.
 
-**Campus Crave** is a canteen management and food ordering platform for **United International University (UIU)**. Students can browse food from campus vendors and order it, vendors can manage their menu and orders, and an admin keeps the whole marketplace in check. 🎓🍱
+**🔗 Try it: https://campus-crave.vercel.app**
 
-This repo is the **frontend**. The REST API lives here 👉 [campus-crave-api](https://github.com/abdullahaljubayer-101/campus-crave-api)
+No sign-up needed. Press **Customer**, **Vendor** or **Admin** on the home page to look around. Every person, email and phone number in there is made up, and the demo goes back to normal every night.
 
----
+![Campus Crave home page](screenshots/home.png)
 
-## 👥 Three roles, three dashboards
+## ✨ What it can do
 
-### 🧑‍🎓 Customer
-- Browse products on the home page and by category
-- View product details
-- Add items to the **cart**
-- Manage their account and avatar
+**🎓 Students**
+- Search the menu, filter it, and save favorites
+- Order from many shops with one cart, and watch the order go from Placed to Ready without reloading
+- **Eat now, pay later**, up to a limit that the admin sets
+- Chat live with the shop, and review food after collecting it
 
-### 🏪 Vendor
-- Register as a vendor (needs admin approval)
-- **Add products** with images and manage the product list
-- View and manage **orders**
-- Update shop information and avatar
+**👩‍🍳 Vendors**
+- Open a shop, add food with photos, and mark it as sold out
+- See new orders the moment they come in
+- Check sales, reviews and messages
 
-### 🛡️ Admin
-- Dashboard with **order, customer and vendor counts**
-- View and search customers, vendors and products
-- **Approve vendors**
-- View orders
+**🛡️ Admins**
+- Approve or pause shops
+- See customers, orders and sales
+- Set pay later limits and record payments
 
-### 🔐 Auth
-- Login with role-based redirects
-- Separate sign-up flows for **customers** and **vendors**, with **email verification**
-- **Forgot password** flow: confirm email → OTP → reset password
-- Forms validated with **React Hook Form + Zod**
+| Menu | Orders | Live chat |
+| --- | --- | --- |
+| ![Menu on a phone](screenshots/phone-menu.png) | ![Orders on a phone](screenshots/phone-orders.png) | ![Chat on a phone](screenshots/phone-chat.png) |
 
-## 🛠️ Tech stack
+| Vendor | Admin |
+| --- | --- |
+| ![Vendor orders](screenshots/vendor.png) | ![Admin overview](screenshots/admin.png) |
 
-| Layer | Tools |
-| ----- | ----- |
-| UI | React 18, Tailwind CSS, Preline UI |
-| Routing | React Router v6 |
-| Forms | React Hook Form, Zod |
-| Build | Vite |
-| Backend | [campus-crave-api](https://github.com/abdullahaljubayer-101/campus-crave-api) (Express + MySQL) |
+## 🔐 How accounts stay safe
 
-## 🚀 Getting started
+- Sign in with a password, a code by email, or a passkey (fingerprint or face)
+- Two-step sign-in with an authenticator app
+- The database itself checks who may see or change each row, so skipping the website does not help
+- Prices, totals and limits are worked out in the database, never in the browser
+
+## 🛠️ Built with
+
+Next.js, React, TypeScript, Tailwind CSS and Supabase (Postgres, sign-in, live updates and photos). It runs on Vercel.
+
+## 🚀 Run it on your computer
+
+You need [Node.js](https://nodejs.org) 22 or newer and [Docker](https://www.docker.com/products/docker-desktop/) running.
 
 ```bash
-git clone https://github.com/abdullahaljubayer-101/campus-crave-food-ordering-app.git
-cd campus-crave-food-ordering-app
 npm install
+npm run db:start
+cp .env.example .env.local
 ```
 
-Create a `.env` file in the project root and point it to the API:
-
-```env
-VITE_API_URL=http://localhost:<server-port>
-```
-
-Then start the dev server:
+`npm run db:start` prints a **Publishable** key. Paste it into `.env.local`, set `DEMO_PASSWORD=campus-crave-local`, then:
 
 ```bash
 npm run dev
 ```
 
-> Make sure [campus-crave-api](https://github.com/abdullahaljubayer-101/campus-crave-api) is running first.
+Open http://localhost:3000. Emails are not really sent on your computer, you can read them at http://127.0.0.1:54324.
 
-## 📁 Project structure
+Run the tests with `npm test`.
 
-```text
-src/
-├── components/     # Shared UI pieces
-├── pages/
-│   ├── auth/       # Login, register (customer/vendor), forgot password
-│   ├── customer/   # Home, products, cart, account
-│   ├── vendor/     # Products, orders, account
-│   ├── admin/      # Dashboard, customers, vendors, products, orders
-│   └── other/      # 404, terms
-└── main.jsx        # Routes
-```
+## 📁 Where things are
 
-## 🗺️ Roadmap
+| Place | What is there |
+| --- | --- |
+| `src/app/` | The pages: `(site)` for students, `vendor`, `admin` and `(auth)` for sign-in |
+| `src/components/` | The parts the pages are made of |
+| `src/lib/` | Reading data, checking forms, and the actions behind the buttons |
+| `supabase/migrations/` | The tables, who can see what, and the rules for orders and loans |
+| `tests/` | Tests that try to break the rules, like reading someone else's order |
 
-Some pages are scaffolded but not built yet:
+## 👥 Team
 
-- [ ] Customer: favorites, meals, vendors list, order history
-- [ ] Vendor: dashboard stats, reviews, chat, notifications
-- [ ] Admin: reviews, notifications, loan management
-- [ ] Terms and conditions page
+- **Abdullah Al Jubayer** (team leader)
+- **Tansim Zannat Ridita**
+- **Manzil Mahim**
 
----
+## 📄 License
 
-## 🔗 Related repo
-
-- ⚙️ Backend API: [campus-crave-api](https://github.com/abdullahaljubayer-101/campus-crave-api)
+[MIT](LICENSE)
 
 ---
 
-Made by **Abdullah Al Jubayer** · [GitHub](https://github.com/abdullahaljubayer-101) · [Portfolio](https://abdullahaljubayer.com)
+Made by **Abdullah Al Jubayer** and team · [GitHub](https://github.com/abdullahaljubayer-101) · [Portfolio](https://abdullahaljubayer.com)

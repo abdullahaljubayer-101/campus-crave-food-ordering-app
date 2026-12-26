@@ -1,0 +1,11 @@
+<div style="margin:0;padding:32px 16px;background:#eef3ec;font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:#14281d">
+  <div style="max-width:440px;margin:0 auto;background:#ffffff;border-radius:16px;overflow:hidden">
+    <div style="background:#14532d;padding:20px 28px;color:#ffffff;font-size:20px;font-weight:700">Campus Crave</div>
+    <div style="padding:28px">
+      <h1 style="margin:0 0 12px;font-size:22px">Confirm your new email</h1>
+      <p style="margin:0 0 20px;font-size:16px;line-height:1.5">You asked to change your email to {{ .NewEmail }}. We ask both your old and new address, so please confirm it in both inboxes.</p>
+      <p style="margin:0 0 20px;font-size:16px"><a href="{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=email_change&next=/account" style="display:inline-block;background:#14532d;color:#ffffff;text-decoration:none;font-weight:600;padding:12px 20px;border-radius:10px">Confirm the change</a></p>
+      <p style="margin:0;font-size:14px;line-height:1.5;color:#4c6155">If you did not ask for this, change your password now.</p>
+    </div>
+  </div>
+</div>

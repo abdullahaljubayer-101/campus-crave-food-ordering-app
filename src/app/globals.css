@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-anek), "Anek Bangla", system-ui, sans-serif;
+
+  --color-ink: #13261b;
+  --color-muted: #4d6156;
+  --color-line: #d9e3dc;
+  --color-field: #eef4ef;
+  --color-leaf: #14532d;
+  --color-leaf-dark: #0d3a1f;
+  --color-leaf-soft: #dcebdf;
+  --color-yolk: #f7bd2f;
+  --color-yolk-dark: #e8a90f;
+  --color-chilli: #b3301b;
+  --color-chilli-soft: #fbe4df;
+  --color-pond: #1f5f78;
+  --color-pond-soft: #dcebf0;
+}
+
+@layer base {
+  * { min-width: 0; }
+  html { scroll-padding-top: 5rem; }
+  body { @apply bg-white text-ink font-sans text-[1.0625rem] leading-normal antialiased; }
+  h1, h2, h3 { @apply font-bold leading-tight text-balance; }
+  h1 { font-size: clamp(1.9rem, 1.5rem + 1.6vw, 2.6rem); font-stretch: 112%; }
+  h2 { font-size: 1.4rem; font-stretch: 106%; }
+  h3 { font-size: 1.125rem; }
+  a, button, summary { @apply cursor-pointer; }
+  :focus-visible { outline: 3px solid var(--color-pond); outline-offset: 2px; border-radius: 6px; }
+}
+
+@layer components {
+  .page { @apply mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 lg:py-10; }
+
+  .button {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-5 py-2 text-center font-semibold
+      transition-colors disabled:cursor-not-allowed disabled:opacity-55;
+  }
+  .button-main { @apply bg-leaf text-white hover:bg-leaf-dark; }
+  .button-yolk { @apply bg-yolk text-ink hover:bg-yolk-dark; }
+  .button-quiet { @apply bg-field text-leaf hover:bg-leaf-soft; }
+  .button-danger { @apply bg-chilli-soft text-chilli hover:bg-chilli hover:text-white; }
+  .button-small { @apply min-h-10 rounded-lg px-3.5 py-1.5 text-base; }
+
+  .input {
+    @apply block min-h-12 w-full rounded-xl border border-[#8fa397] bg-white px-3.5 py-2 text-ink
+      placeholder:text-[#64776c] disabled:bg-field;
+  }
+  select.input { @apply h-12 py-0; }
+  .label { @apply mb-1.5 block font-semibold; }
+  .panel { @apply rounded-2xl border border-line bg-white p-5; }
+  .link { @apply font-semibold text-leaf underline decoration-2 underline-offset-4 hover:decoration-yolk-dark; }
+
+  .table { @apply w-full border-collapse text-left; }
+  .table th { @apply border-b-2 border-ink px-3 py-2 font-semibold whitespace-nowrap; }
+  .table td { @apply border-b border-line px-3 py-3 align-middle; }
+  .table .number { @apply text-right tabular-nums whitespace-nowrap; }
+}
+
+/* On phones each table row becomes a small list, with the column name on the left. */
+@media (max-width: 40rem) {
+  .table thead { display: none; }
+  .table tr { @apply grid border-b border-line py-3; }
+  .table td { @apply flex justify-between gap-4 border-0 px-0 py-1 text-right; }
+  .table td::before { content: attr(data-label); @apply shrink-0 text-left text-muted; }
+  .table td:not([data-label])::before { content: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
