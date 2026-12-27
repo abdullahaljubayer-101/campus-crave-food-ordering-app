@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { before, describe, test } from "node:test";
-import { demo, signUp, visitor, type Client } from "./helpers.ts";
+import { demo, makeAdmin, signUp, visitor, type Client } from "./helpers.ts";
 
 type Person = { client: Client; id: string };
 let customer: Person, vendor: Person, admin: Person, student: Person, stranger: Person, cook: Person;
@@ -165,6 +165,46 @@ describe("vendors", () => {
     }));
     const [item] = await works(cook.client.from("menu").select("categories").eq("id", id));
     assert.equal(item!.categories!.length, 2);
+  });
+});
+
+describe("sample data", () => {
+  test("fills the shop of a new vendor", async () => {
+    const owner = await signUp({ account_type: "vendor", full_name: "New Cook", shop_name: "Fresh Start" });
+    assert.equal((await works(owner.client.from("menu").select("id").eq("shop_name", "Fresh Start"))).length, 6);
+    const orders = await works(owner.client.from("orders").select("id, status, total, note, order_items(price, quantity)"));
+    assert.equal(orders.length, 28);
+    for (const row of orders) {
+      assert.equal(row.note, "Sample order");
+      assert.equal(row.total, row.order_items.reduce((sum, item) => sum + item.price * item.quantity, 0));
+    }
+    assert.ok((await works(owner.client.from("conversations").select("id"))).length === 1);
+    const [first] = orders.filter((row) => row.status === "placed");
+    await works(owner.client.rpc("set_order_status", { p_order: first!.id, p_status: "preparing" }));
+
+    const [shop] = await works(owner.client.from("shops").select("id").eq("name", "Fresh Start"));
+    assert.ok((await works(owner.client.from("reviews").select("id").eq("shop_id", shop!.id))).length > 0);
+    for (const [name, person] of Object.entries({ customer, vendor, admin })) {
+      await blocked(person.client.from("orders").select("id").eq("shop_id", shop!.id), `demo ${name}`);
+      await blocked(person.client.from("reviews").select("id").eq("shop_id", shop!.id), `demo ${name}`);
+    }
+  });
+  test("is there for a real admin, who can also manage it", async () => {
+    const boss = await signUp({ account_type: "customer", full_name: "Real Admin" });
+    makeAdmin(boss.id);
+    const shops = await works(boss.client.from("shops").select("id, name, is_demo"));
+    assert.ok(shops.some((shop) => shop.is_demo) && shops.some((shop) => !shop.is_demo));
+    const people = await works(boss.client.from("profiles").select("id, is_demo"));
+    assert.ok(people.some((person) => person.is_demo) && people.some((person) => person.id === student.id));
+    assert.ok((await works(boss.client.from("orders").select("id").eq("is_demo", true))).length > 50);
+    assert.ok((await works(boss.client.from("loan_entries").select("id"))).length > 0);
+
+    const { id } = await order(student);
+    await works(boss.client.rpc("set_order_status", { p_order: id, p_status: "preparing" }));
+    const waiting = shops.find((shop) => shop.name === "Pitha Cart")!;
+    await works(boss.client.rpc("set_shop_approval", { p_shop: waiting.id, p_approved: true }));
+    await works(boss.client.rpc("set_shop_approval", { p_shop: waiting.id, p_approved: false }));
+    await blocked(boss.client.from("messages").select("id"), "chats of other people");
   });
 });
 

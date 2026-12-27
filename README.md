@@ -6,6 +6,8 @@ Skip the canteen line. Students order food from the shops on campus, go to class
 
 No sign-up needed. Press **Customer**, **Vendor** or **Admin** on the home page to look around. Every person, email and phone number in there is made up, and the demo goes back to normal every night.
 
+Want your own shop? Sign up as a vendor and it starts with sample food and orders, so you can try everything right away.
+
 ![Campus Crave home page](screenshots/home.png)
 
 ## ✨ What it can do

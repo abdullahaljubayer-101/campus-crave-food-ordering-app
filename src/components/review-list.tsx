@@ -9,7 +9,9 @@ import { Empty, Stars } from "./ui";
 export async function ReviewList({ shopId, isDemo, canDelete = false }: { shopId?: number; isDemo: boolean; canDelete?: boolean }) {
   const supabase = await createClient();
   let query = supabase.from("reviews").select("*, products(name), shops(name)").order("created_at", { ascending: false }).limit(100);
-  query = shopId ? query.eq("shop_id", shopId) : query.eq("is_demo", isDemo);
+  if (shopId) query = query.eq("shop_id", shopId);
+  // The demo admin gets only the fake reviews, a real admin gets all of them.
+  else if (isDemo) query = query.eq("is_demo", true);
   const { data: reviews } = await query;
   if (!reviews?.length) return <Empty title="No reviews yet" text="Students can review food after they collect it." />;
   return (

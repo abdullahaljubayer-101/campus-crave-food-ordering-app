@@ -13,7 +13,7 @@ export default async function VendorsPage({ searchParams }: { searchParams: Sear
   const me = await requireRole("admin");
   const search = await readSearch(searchParams);
   const supabase = await createClient();
-  const { data: shops } = await supabase.from("shops").select("*, profiles(full_name, email, phone)").eq("is_demo", me.is_demo)
+  const { data: shops } = await supabase.from("shops").select("*, profiles(full_name, email, phone)")
     .ilike("name", toPattern(search)).order("is_approved").order("name");
   return (
     <>
@@ -23,7 +23,7 @@ export default async function VendorsPage({ searchParams }: { searchParams: Sear
         <tbody>
           {shops?.map((shop) => (
             <tr key={shop.id}>
-              <td><span className="flex items-center gap-3"><Avatar path={shop.logo_path} name={shop.name} /><Link href={`/admin/vendors/${shop.id}`} className="link">{shop.name}</Link></span></td>
+              <td><span className="flex items-center gap-3"><Avatar path={shop.logo_path} name={shop.name} /><Link href={`/admin/vendors/${shop.id}`} className="link">{shop.name}</Link>{shop.is_demo && !me.is_demo && <Badge>Sample</Badge>}</span></td>
               <td data-label="Owner">{shop.profiles?.full_name}</td>
               <td data-label="Email" className="break-all">{shop.profiles?.email}</td>
               <td data-label="Phone">{shop.profiles?.phone ?? "None"}</td>

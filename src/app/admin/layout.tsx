@@ -9,7 +9,7 @@ export default async function AdminLayout({ children }: { children: ReactNode })
   const supabase = await createClient();
   const [unread, { count }] = await Promise.all([
     getUnread("customer"),
-    supabase.from("shops").select("id", { count: "exact", head: true }).eq("is_approved", false).eq("is_demo", profile.is_demo),
+    supabase.from("shops").select("id", { count: "exact", head: true }).eq("is_approved", false),
   ]);
   return (
     <DashboardShell profile={profile} title="Admin" notifications={unread.notifications} items={[

@@ -12,12 +12,12 @@ import { createClient } from "@/lib/supabase/server";
 export const metadata = { title: "Vendor" };
 
 export default async function VendorDetailPage({ params }: { params: Promise<{ id: string }> }) {
-  const me = await requireRole("admin");
+  await requireRole("admin");
   const id = Number((await params).id);
   if (!Number.isSafeInteger(id) || id < 1) notFound();
   const supabase = await createClient();
   const [{ data: shop }, items, orders] = await Promise.all([
-    supabase.from("shops").select("*, profiles(full_name, email, phone)").eq("id", id).eq("is_demo", me.is_demo).maybeSingle(),
+    supabase.from("shops").select("*, profiles(full_name, email, phone)").eq("id", id).maybeSingle(),
     getShopMenu(id), getOrders({ shop: id, limit: 30 }),
   ]);
   if (!shop) notFound();

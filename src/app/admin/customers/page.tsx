@@ -10,7 +10,7 @@ import { createClient } from "@/lib/supabase/server";
 export const metadata = { title: "Customers" };
 
 export default async function CustomersPage({ searchParams }: { searchParams: SearchParams }) {
-  await requireRole("admin");
+  const me = await requireRole("admin");
   const search = await readSearch(searchParams);
   const supabase = await createClient();
   const { data: people } = await supabase.from("profiles").select("*").eq("role", "customer")
@@ -23,7 +23,7 @@ export default async function CustomersPage({ searchParams }: { searchParams: Se
         <tbody>
           {people?.map((person) => (
             <tr key={person.id}>
-              <td><span className="flex items-center gap-3"><Avatar path={person.avatar_path} name={person.full_name} /><Link href={`/admin/customers/${person.id}`} className="link">{person.full_name}</Link></span></td>
+              <td><span className="flex items-center gap-3"><Avatar path={person.avatar_path} name={person.full_name} /><Link href={`/admin/customers/${person.id}`} className="link">{person.full_name}</Link>{person.is_demo && !me.is_demo && <Badge>Sample</Badge>}</span></td>
               <td data-label="Email" className="break-all">{person.email}</td>
               <td data-label="Phone">{person.phone ?? "None"}</td>
               <td data-label="Joined">{formatDate(person.created_at)}</td>

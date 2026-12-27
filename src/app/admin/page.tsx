@@ -8,14 +8,14 @@ import { createClient } from "@/lib/supabase/server";
 export const metadata = { title: "Overview" };
 
 export default async function AdminPage() {
-  const me = await requireRole("admin");
+  await requireRole("admin");
   const supabase = await createClient();
   const count = { count: "exact", head: true } as const;
   const [customers, orders, open, { data: shops }, { data: days }] = await Promise.all([
     supabase.from("profiles").select("id", count).eq("role", "customer"),
     supabase.from("orders").select("id", count),
     supabase.from("orders").select("id", count).in("status", ["placed", "preparing", "ready"]),
-    supabase.from("shops").select("id, name, description, is_approved").eq("is_demo", me.is_demo),
+    supabase.from("shops").select("id, name, description, is_approved"),
     supabase.rpc("daily_sales", { p_days: 14 }),
   ]);
   const waiting = shops?.filter((shop) => !shop.is_approved) ?? [];

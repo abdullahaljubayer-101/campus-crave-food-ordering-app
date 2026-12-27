@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "../src/lib/supabase/types.ts";
 
@@ -45,4 +46,9 @@ export async function signUp(details: Record<string, string>) {
   const { data, error: codeError } = await client.auth.verifyOtp({ email, token: await emailCode(email), type: "email" });
   if (codeError) throw codeError;
   return { client, email, id: data.user!.id };
+}
+
+/** Admins are only made by hand in the database, so the tests do the same. */
+export function makeAdmin(id: string) {
+  execFileSync("npx", ["supabase", "db", "query", "--local", `update public.profiles set role = 'admin' where id = '${id}'`]);
 }

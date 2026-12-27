@@ -9,10 +9,10 @@ import { createClient } from "@/lib/supabase/server";
 export const metadata = { title: "Food" };
 
 export default async function AdminProductsPage({ searchParams }: { searchParams: SearchParams }) {
-  const me = await requireRole("admin");
+  await requireRole("admin");
   const search = await readSearch(searchParams);
   const supabase = await createClient();
-  const { data } = await supabase.from("menu").select("*").eq("is_sample", me.is_demo)
+  const { data } = await supabase.from("menu").select("*")
     .ilike("name", toPattern(search)).order("shop_name").order("id").limit(200);
   return (
     <>
